@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "catalog": {
+      "type": "local",
+      "command": "uvx",
+      "args": ["--from", "sample-catalog-mcp==1.2.0", "catalog-mcp"],
+      "env": { "CATALOG_PROFILE": "${CATALOG_PROFILE}" },
+      "tools": ["*"]
+    },
+    "docs": {
+      "type": "http",
+      "url": "https://docs.example.invalid/mcp",
+      "headers": {
+        "authorization": "Bearer ${DOCS_SAMPLE_TOKEN}",
+        "x-tenant": "${DOCS_SAMPLE_TENANT}"
+      }
+    }
+  }
+}

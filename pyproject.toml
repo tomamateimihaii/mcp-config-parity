@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-config-parity"
+version = "0.1.0"
+description = "Catch mismatched MCP server declarations across coding agents before merging."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/tomamateimihaii/mcp-config-parity"
+
+[project.scripts]
+mcp-config-parity = "mcp_config_parity.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

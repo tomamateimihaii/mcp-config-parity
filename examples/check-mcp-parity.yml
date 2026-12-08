@@ -1,0 +1,26 @@
+name: Check MCP config parity
+
+on:
+  pull_request:
+    paths:
+      - .codex/config.toml
+      - .mcp.json
+      - .github/workflows/check-mcp-parity.yml
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python -m pip install git+https://github.com/tomamateimihaii/mcp-config-parity.git
+      - name: Compare committed Codex and Claude Code files
+        shell: bash
+        run: mcp-config-parity codex=.codex/config.toml claude=.mcp.json --format markdown | tee "$GITHUB_STEP_SUMMARY"

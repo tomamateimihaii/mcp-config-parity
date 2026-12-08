@@ -1,0 +1,9 @@
+[mcp_servers.catalog]
+command = "uvx"
+args = ["--from", "sample-catalog-mcp==1.2.0", "catalog-mcp"]
+env_vars = ["CATALOG_PROFILE"]
+
+[mcp_servers.docs]
+url = "https://docs.example.invalid/mcp"
+bearer_token_env_var = "DOCS_SAMPLE_TOKEN"
+env_http_headers = { "X-Tenant" = "DOCS_SAMPLE_TENANT" }

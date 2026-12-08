@@ -1,0 +1,19 @@
+{
+  // This editor-managed file uses VS Code's environment-variable syntax.
+  "servers": {
+    "catalog": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "sample-catalog-mcp==1.2.0", "catalog-mcp",],
+      "env": { "CATALOG_PROFILE": "${env:CATALOG_PROFILE}" },
+    },
+    "docs": {
+      "type": "http",
+      "url": "https://docs.example.invalid/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:DOCS_SAMPLE_TOKEN}",
+        "X-Tenant": "${env:DOCS_SAMPLE_TENANT}",
+      },
+    },
+  },
+}
